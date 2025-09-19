@@ -225,6 +225,7 @@ const BuyScoredPracticeMockTests = () => {
   const [isCheckingVouchers, setIsCheckingVouchers] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [count, setcount] = useState(1);
+  const [isTypeManuallySelected, setIsTypeManuallySelected] = useState(false); // Track if user manually selected a type
 
   // default: show "Select Country" (not Pakistan)
   const [selectedCountry, setSelectedCountry] = useState({
@@ -413,9 +414,13 @@ const getDisplayPriceAndSymbol = () => {
   const getRelatedCategories = () => {
     if (!Product || !Array.isArray(Product.data) || !selectedVoucher) return [];
 
-    return Product.data.filter(
-      (categoryObj) => categoryObj.category.id !== selectedVoucher.category
-    );
+    // Get current category name to exclude it
+    const currentCategoryName = getCurrentCategoryName();
+    
+    // Filter out the current category and limit to 4
+    return Product.data
+      .filter((categoryObj) => categoryObj.category.name !== currentCategoryName)
+      .slice(0, 4); // Limit to exactly 4 categories
   };
 
   // Function to check voucher availability
@@ -470,6 +475,7 @@ const getDisplayPriceAndSymbol = () => {
     if (newFirstVoucher && newFirstVoucher.id !== selectedVoucher?.id) {
       setSelectedVoucher(newFirstVoucher);
       setcount(1);
+      setIsTypeManuallySelected(false); // Reset manual selection state
       setSelectedCountry({ name: "Select Country", flag: "", key: "" });
     }
   }, [object]);
@@ -486,6 +492,7 @@ const getDisplayPriceAndSymbol = () => {
     setSelectedVoucher(voucher);
     setIsVoucherDropdownOpen(false);
     setcount(1);
+    setIsTypeManuallySelected(true); // Mark that user has manually selected a type
     setSelectedCountry({ name: "Select Country", flag: "", key: "" });
   };
 
@@ -531,7 +538,19 @@ const getDisplayPriceAndSymbol = () => {
   // Determine if user can proceed to checkout
   const isPearson = isPearsonCategory();
   const isCountrySelected = selectedCountry.name !== "Select Country";
-  const canProceed = vouchersAvailable && !isCheckingVouchers && (!isPearson || isCountrySelected);
+  const canProceed = !isCheckingVouchers && 
+    (isPearson ? isCountrySelected : isTypeManuallySelected);
+  
+  // Debug logging
+  console.log("Checkout Debug:", {
+    isPearson,
+    isCountrySelected,
+    isTypeManuallySelected,
+    vouchersAvailable,
+    isCheckingVouchers,
+    canProceed,
+    selectedVoucher: selectedVoucher?.name
+  });
 
   const scrollToMockTest = () => {
     setTimeout(() => {
@@ -631,7 +650,7 @@ const getDisplayPriceAndSymbol = () => {
                     onClick={() => setIsVoucherDropdownOpen(!isVoucherDropdownOpen)}
                   >
                     <span className="text-[#1D2939] font-medium">
-                      {selectedVoucher.type || selectedVoucher.name}
+                      {isTypeManuallySelected ? (selectedVoucher.type || selectedVoucher.name) : "Select"}
                     </span>
                     <div className="flex flex-col">
                       {isVoucherDropdownOpen ? (
@@ -778,6 +797,10 @@ const getDisplayPriceAndSymbol = () => {
                     ? "Checking..."
                     : isPearson && !isCountrySelected
                     ? "Please select a country"
+                    : !isTypeManuallySelected && !isPearson
+                    ? "Please select a type"
+                    : !vouchersAvailable && !isPearson
+                    ? "Proceed to Checkout (Availability not confirmed)"
                     : "Proceed to Checkout"
                   }
                 </span>
@@ -812,7 +835,7 @@ const getDisplayPriceAndSymbol = () => {
         {!productsLoading && relatedCategories.length > 0 ? (
           <div className="mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {Product?.data?.map((categoryData, categoryIndex) => (
+              {relatedCategories.map((categoryData, categoryIndex) => (
                 <div
                   key={categoryData.category.id}
                   className="bg-white rounded-lg border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] overflow-hidden flex flex-col"

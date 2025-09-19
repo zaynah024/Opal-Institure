@@ -795,7 +795,7 @@ const CheckOut = () => {
         </div>
         <div className="mb-10">
         {selectedPayment !== 2 && (
-          <div className="gap-2 text-[10px] font-semibold flex items-center">
+          <div className="gap-2 text-[12px] font-semibold flex items-center">
             <div
               className={`px-4 py-2 border-2 rounded-[5px] cursor-pointer ${selectedPayment === "bank"
                   ? "border-primary"
@@ -850,8 +850,7 @@ const CheckOut = () => {
                   </p>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="full_name" className="font-medium">
-                      Full Name
+                    <label htmlFor="full_name" className="font-medium text-gray-700">
                     </label>
                     <input
                       type="text"
@@ -859,14 +858,13 @@ const CheckOut = () => {
                       placeholder="Enter Full Name"
                       name="full_name"
                       value={formData.full_name}
-                      className="w-full p-2 rounded-md border border-gray-400"
+                      className="w-full p-2 rounded-md border border-gray-300"
                       onChange={handleChange}
                       required
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="email" className="font-medium">
-                      Email
+                    <label htmlFor="email" className="font-medium text-gray-700">
                     </label>
                     <input
                       type="email"
@@ -874,14 +872,13 @@ const CheckOut = () => {
                       placeholder="Enter Email"
                       name="email"
                       value={formData.email}
-                      className="w-full p-2 rounded-md border border-gray-400"
+                      className="w-full p-2 rounded-md border border-gray-300"
                       onChange={handleChange}
                       required
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="phone_number" className="font-medium">
-                      Phone Number
+                    <label htmlFor="phone_number" className="font-medium text-gray-700">
                     </label>
                     <input
                       type="tel"
@@ -889,18 +886,18 @@ const CheckOut = () => {
                       placeholder="Enter Phone Number"
                       name="phone_number"
                       value={formData.phone_number}
-                      className="w-full p-2 rounded-md border border-gray-400"
+                      className="w-full p-2 rounded-md border border-gray-300"
                       onChange={handleChange}
                       required
                     />
                   </div>
+                  
                   <p className="font-semibold text-xl my-4">
-                    Payment Information
+                    Payment Information (Credit/Debit Card)
                   </p>
-                  <p className="font-medium">Credit/Debit Card</p>
+                  <p className="font-medium"></p>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="card_holder_name" className="font-medium">
-                      Card Holder Name
+                    <label htmlFor="card_holder_name" className="font-medium text-gray-700">
                     </label>
                     <input
                       type="text"
@@ -908,14 +905,13 @@ const CheckOut = () => {
                       placeholder="Enter Card Holder Name"
                       name="card_holder_name"
                       value={formData.card_holder_name}
-                      className="w-full p-2 rounded-md border border-gray-400"
+                      className="w-full p-2 rounded-md border border-gray-300 "
                       onChange={handleChange}
                       required
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="card_number" className="font-medium">
-                      Card Number
+                    <label htmlFor="card_number" className="font-medium text-gray-700">
                     </label>
                     <input
                       type="text"
@@ -923,30 +919,30 @@ const CheckOut = () => {
                       placeholder="Enter Card Number"
                       name="card_number"
                       value={formData.card_number}
-                      className="w-full p-2 rounded-md border border-gray-400"
+                      className="w-full p-2 rounded-md border border-gray-300 "
                       onChange={handleChange}
                       required
                     />
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="expiration_date" className="font-medium">
-                        Expiration Date
+                      <label htmlFor="expiration_date" className="font-medium text-gray-700">
+                         
                       </label>
                       <input
                         type="text"
                         id="expiration_date"
-                        placeholder="MM/YY"
+                        placeholder="Expiration Date (MM/YY)"
                         name="expiration_date"
                         value={formData.expiration_date}
-                        className="w-full p-2 rounded-md border border-gray-400"
+                        className="w-full p-2 rounded-md border border-gray-300 "
                         onChange={handleChange}
                         required
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="cvv" className="font-medium">
-                        CVV
+                      <label htmlFor="cvv" className="font-medium text-gray-700">
+                        
                       </label>
                       <input
                         type="text"
@@ -954,7 +950,7 @@ const CheckOut = () => {
                         placeholder="CVV"
                         name="cvv"
                         value={formData.cvv}
-                        className="w-full p-2 rounded-md border border-gray-400"
+                        className="w-full p-2 rounded-md border border-gray-300 "
                         onChange={handleChange}
                         required
                       />

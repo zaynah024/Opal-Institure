@@ -132,8 +132,6 @@
 
 
 
-
-
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import React, { useState } from "react";
@@ -159,7 +157,7 @@ const ContactForm = () => {
 
   const [responseMsg, setResponseMsg] = useState("");
 
-  const { mutate, isPending, isSuccess, isError } = ContactFormApi();
+  const { mutate, isPending } = ContactFormApi();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -181,7 +179,7 @@ const ContactForm = () => {
     mutate(formPayload, {
       onSuccess: () => {
         setResponseMsg("Message sent successfully!");
-        toast.success("Message sent successfully!")
+        toast.success("Message sent successfully!");
         setFormData({
           name: "",
           email: "",
@@ -191,20 +189,32 @@ const ContactForm = () => {
       },
       onError: () => {
         setResponseMsg("Failed to send message. Please try again.");
-        toast.error("Error Sending Contact Form")
+        toast.error("Error Sending Contact Form");
       },
     });
   };
 
   return (
-    <div className="">
-      <div className="flex flex-col md:flex-row mt-32 gap-16">
+    <div className="mt-20">
+      {/* Heading + Subheading */}
+      <div className="text-center mb-12">
+        <h2 className="text-3xl md:text-5xl font-bold text-primary">
+          Get in Touch With Us
+        </h2>
+        <p className="text-gray-600 text-lg md:text-xl mt-3">
+          Have questions? We’re here to help you with admissions, courses, or
+          any other inquiries.
+        </p>
+      </div>
+
+      <div className="flex flex-col md:flex-row mt-16 gap-16">
+        {/* Form */}
         <div className="bg-[#F1F4FF] md:w-[90%] 2xl:w-[40%] py-10 2xl:py-16">
-          <div className="w-[80%]  mx-auto">
-            <p className="text-2xl 2xl:text-5xl text-center p-4 font-semibold">
+          <div className="w-[80%] mx-auto">
+            <p className="text-2xl 2xl:text-2xl text-center p-4 font-semibold">
               Contact Our Team Now For Any Queries
             </p>
-            <form className="grid gap-4 " onSubmit={handleSubmit}>
+            <form className="grid gap-4" onSubmit={handleSubmit}>
               <input
                 type="text"
                 className="bg-white p-3 rounded"
@@ -260,42 +270,43 @@ const ContactForm = () => {
         {/* Contact Info & Map */}
         <div className="lg:w-1/2 2xl:w-1/2">
           <div className="flex flex-col md:flex-row gap-10 lg:gap-20 items-start">
-            <div className="flex flex-col items-center justify-center w-1/2 lg:w-52">
-              <div className="flex justify-center text-primary">
+            {/* Location */}
+            <div className="flex flex-col items-center justify-center w-1/2 lg:w-52 ">
+              <div className="flex justify-center text-primary text-2xl lg:text-2xl">
                 <FiMapPin />
               </div>
-              <div className="flex justify-center">
+              <div className="flex justify-center text-center">
                 55PJ + 4FG, SERVICE Rd, Shaheenabad, Gujranwala, 52290, Pakistan
               </div>
             </div>
-            <div className="flex flex-col justify-center w-1/2 lg:w-36 ">
-              {/* <p className="text-primary flex "> */}
-              <div className="flex justify-center">
-                <IoMdPhonePortrait className="text-primary" />
-              </div>
 
-              {/* </p> */}
-              {/* <p> */}
+            {/* Phone */}
+            <div className="flex flex-col justify-center w-1/2 lg:w-36 ">
+              <div className="flex justify-center">
+                <IoMdPhonePortrait className="text-primary text-3xl lg:text-3xl" />
+              </div>
               <div className="flex justify-center">
                 <a href="tel:+923301646951">+92 330 1646951</a>
               </div>
-
-              {/* </p> */}
             </div>
+
+            {/* Email */}
             <div className="flex flex-col justify-center w-1/2 lg:w-48 ">
-              <div className="text-primary flex justify-center">
+              <div className="flex justify-center text-primary text-3xl lg:text-3xl">
                 <IoIosMail />
               </div>
-              <div>
+              <div className="flex justify-center">
                 <a href="mailto:info@opalinstitute.com">
                   info@opalinstitute.com
                 </a>
               </div>
             </div>
           </div>
+
           <div className="mt-8">
             <MappAddress />
           </div>
+
           <div className="flex text-2xl mt-4 gap-6">
             <FaTwitter className="text-primary" />
             <FaFacebookSquare className="text-primary" />

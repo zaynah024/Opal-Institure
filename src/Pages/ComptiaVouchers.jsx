@@ -49,36 +49,54 @@ console.log("path",path)
             <option value="">Date</option>
           </select>
         </div>
-        <div className="mx-auto  mt-10 w-[90%]">
-          <div className="grid md:grid-cols-3  gap-10   ">
-            {Vouchers?.data.map((val, i) => {
-              return (
-                <div index={i}
-                  className=" flex  dm-sans flex-col justify-between p-4 shadow"
-                >
-                  <img src={val?.image_url} alt="" />
+        <div className="mx-auto mt-10 w-[90%]">
+  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+    {Vouchers?.data.map((val, i) => {
+      return (
+        <div
+          key={i}
+          className="group bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] 
+                     hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-out 
+                     overflow-hidden flex flex-col"
+        >
+          {/* Image */}
+          <div className="p-3 sm:p-5 pb-0">
+            <img
+              src={val?.image_url}
+              alt={val?.name}
+              className="w-full h-28 sm:h-32 md:h-36 lg:h-40 object-contain md:object-cover rounded"
+            />
+          </div>
 
-                  <p className="text-left  text-sm   my-2   font-semibold">
-                    {val?.name}
-                  </p>
-                  <p className="text-red-500 text-left  text-sm  inter my-2 font-semibold">
-                    RS    {" "}{val?.price}
-                  </p>
-                  <NavLink
-                    // to="/buy-voucher"
-                      to={{
-                    pathname: "/buy-voucher",
-                  }}
-                  state={{ object: val,pathh:path }} // Pass the full object here
-                    className="bg-[#F1F1F3] text-center py-2 px-10 rounded-md font-semibold"
-                  >
-                    Order Now
-                  </NavLink>
-                </div>
-              );
-            })}
+          {/* Content */}
+          <div className="p-3 sm:p-5 pt-3 flex flex-col flex-grow">
+            <h3 className="text-sm sm:text-md inter font-semibold 2xl:text-lg mb-1 sm:mb-2">
+              {val?.name}
+            </h3>
+
+            <p className="text-red-500 text-xs sm:text-sm font-semibold mb-2">
+              Rs {val?.price}
+            </p>
+
+            <NavLink
+              to={{
+                pathname: "/buy-voucher",
+              }}
+              state={{ object: val, pathh: path }}
+              className="w-full block text-center text-xs sm:text-sm md:text-base lg:text-lg 
+                         bg-[#ECECEC] hover:bg-[#2f3aa0] hover:text-white text-black 
+                         be-vietnam font-medium py-2 px-4 rounded-xl transition-colors 
+                         duration-300 mt-auto shadow-sm group-hover:shadow-md"
+            >
+              Order Now
+            </NavLink>
           </div>
         </div>
+      );
+    })}
+  </div>
+</div>
+
       </div>
     </div>
 }

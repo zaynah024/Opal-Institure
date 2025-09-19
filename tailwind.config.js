@@ -6,7 +6,12 @@ export default {
       colors: {
         primary: "#3651BF",
         shadowborder: "#5559DD66",
+      
+      
+      fontFamily: {
+        playfair: ['"Playfair Display"', 'serif'],
       },
+    },
     },
   },
   plugins: [],

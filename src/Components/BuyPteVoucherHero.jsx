@@ -56,7 +56,7 @@ const BuyPteVoucherHero = () => {
                 <img
                   src={val}
                   alt=""
-                  className="w-[100px] md:w-[120px] lg:w-[130px] xl:w-[140px] object-contain"
+                  className="w-[100px] md:w-[120px] lg:w-[130px] xl:w-[160px] object-contain"
                 />
               </div>
             ))}

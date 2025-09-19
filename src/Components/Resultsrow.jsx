@@ -13,10 +13,10 @@ const Resultsrow = () => {
   return (
     <div>
       <div className=" space-y-4 mb-10 p-4 ">
-        <p className=" text-xl font-semibold  2xl:text-6xl 2xl:font-bold lg:text-3xl lg:font-bold be-vietnam ">
+        <p className=" text-xl font-semibold  2xl:text-5xl 2xl:font-semibold lg:text-xl lg:font-bold be-vietnam ">
           See Our Student’s Results
         </p>
-        <p className="text-xs 2xl:text-xl lg:text-sm plus-jakarta">
+        <p className="text-xs 2xl:text-xl lg:text-sm text-gray-600 plus-jakarta">
         Our students’ PTE results speak volumes — consistently achieving top scores that open doors to global opportunities.
         </p>
       </div>
@@ -26,7 +26,7 @@ const Resultsrow = () => {
           Results?.data?.map((val, i) => (
             <div key={i} className="border bg-white rounded-md">
               <div className="px-4 md:px-10 py-4">
-                <p className="text-xl font-semibold lg:text-3xl lg:font-bold 2xl:text-5xl 2xl:font-bold my-4 text-gray-700 ">
+                <p className="text-xl font-semibold lg:text-2xl lg:font-bold 2xl:text-3xl 2xl:font-bold my-4 text-gray-700 ">
                   Overall Score: {val.overall_score /* Example dynamic content */}
                 </p>
                 <div className="flex my-2">
@@ -38,7 +38,7 @@ const Resultsrow = () => {
                             {val.listening}
                           </p>
                         </div>
-                        <p className="text-center 2xl:text-2xl">Listening</p>
+                        <p className="text-center 2xl:text-xl">Listening</p>
                       </div>
                     </div>
                     <div className="">
@@ -48,7 +48,7 @@ const Resultsrow = () => {
                             {val.reading}
                           </p>
                         </div>
-                        <p className="text-center 2xl:text-2xl ">Reading</p>
+                        <p className="text-center 2xl:text-xl ">Reading</p>
                       </div>
                     </div>
 
@@ -59,7 +59,7 @@ const Resultsrow = () => {
                             {val.speaking}
                           </p>
                         </div>
-                        <p className="text-center 2xl:text-2xl">Speaking</p>
+                        <p className="text-center 2xl:text-xl">Speaking</p>
                       </div>
                     </div>
                     <div className="">
@@ -70,7 +70,7 @@ const Resultsrow = () => {
                             {val.writing}
                           </p>
                         </div>
-                        <p className="text-center 2xl:text-2xl">Writing</p>
+                        <p className="text-center 2xl:text-xl">Writing</p>
                       </div>
                     </div>
                   </div>
@@ -87,7 +87,7 @@ const Resultsrow = () => {
                     pathname: "/results",
                   }}
                   state={{ object: val }} // Pass the full object here
-                  className="bg-gray-100 px-6 py-2 rounded-md text-xs 2xl:text-2xl"
+                  className="bg-gray-200 px-6 py-2 rounded-lg text-xs 2xl:text-xl hover:bg-gray-300 transition-colors"
                 >
                   Read Full Story
                 </NavLink>

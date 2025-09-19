@@ -149,7 +149,6 @@ const BookWithUSCheckWithus = () => {
 
                     <div className="flex flex-col gap-1">
                       <label htmlFor="" className="font-medium">
-                        Full Name
                       </label>
                       <input
                         type="text"
@@ -159,7 +158,6 @@ const BookWithUSCheckWithus = () => {
                     </div>
                     <div className="flex flex-col gap-1">
                       <label htmlFor="" className="font-medium">
-                        City
                       </label>
                       <input
                         type="text"
@@ -170,7 +168,7 @@ const BookWithUSCheckWithus = () => {
 
                     <div className="flex flex-col gap-1">
                       <label htmlFor="" className="font-medium">
-                        Email
+                        
                       </label>
                       <input
                         type="text"
@@ -180,7 +178,6 @@ const BookWithUSCheckWithus = () => {
                     </div>
                     <div className="flex flex-col gap-1">
                       <label htmlFor="" className="font-medium">
-                        Phone Number
                       </label>
                       <input
                         type="text"

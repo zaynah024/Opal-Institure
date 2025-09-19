@@ -3,32 +3,48 @@ import Slider from "react-slick";
 import { MdKeyboardArrowLeft ,MdKeyboardArrowRight  } from "react-icons/md";
 import { CertificationImages } from "../Services/Certificationsimages";
 
-const CustomPrevArrow = (props) => {
-  const { onClick } = props;
+const CustomPrevArrow = ({ onClick }) => {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="!w-12 !h-12 !rounded-full !text-primary hover:!bg-primary hover:!text-white 
+      className="!w-12 !h-12 !rounded-full !bg-blue-800 !text-white 
                  transition-all duration-300 !flex !items-center !justify-center !z-50 
-                 absolute -left-8 top-1/2 transform -translate-y-1/2"
+                 absolute -left-12 top-1/2 transform -translate-y-1/2 hover:scale-105 active:scale-95"
     >
-      <MdKeyboardArrowLeft className="!w-6 !h-6" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
     </button>
   );
 };
 
-const CustomNextArrow = (props) => {
-  const { onClick } = props;
+const CustomNextArrow = ({ onClick }) => {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="!w-12 !h-12 !rounded-full !text-primary hover:!bg-primary hover:!text-white 
+      className="!w-12 !h-12 !rounded-full !bg-blue-800 !text-white 
                  transition-all duration-300 !flex !items-center !justify-center !z-50 
-                 absolute -right-8 top-1/2 transform -translate-y-1/2"
+                 absolute -right-12 top-1/2 transform -translate-y-1/2 hover:scale-105 active:scale-95"
     >
-      <MdKeyboardArrowRight className="!w-6 !h-6" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
     </button>
   );
 };
@@ -92,6 +108,8 @@ const Sliders = () => {
     <div>
       <div className="text-xl font-semibold lg:text-3xl lg:font-bold poppins my-5 lg:my-10 text-center">
         CERTIFICATIONS & AWARDS
+        <p className="text-sm md:text-base font-normal mt-2 text-gray-600">
+Celebrating excellence — see the certifications and awards our students and institute have earned.        </p>
       </div>
       <div className="w-[80%] mx-auto relative">
         <Slider {...settings}>

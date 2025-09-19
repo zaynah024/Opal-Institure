@@ -411,7 +411,7 @@ const CheckOut = () => {
         </div>
         <div className="mb-10">
           {selectedPayment !== 2 && (
-            <div className="gap-2 text-[10px] font-semibold flex items-center">
+            <div className="gap-2 text-[12px] font-semibold flex items-center">
               <div
                 className={`px-4 py-2 border-2 rounded-[5px] cursor-pointer ${
                   selectedPayment === "bank" ? "border-primary" : "border-gray-200"
@@ -457,7 +457,7 @@ const CheckOut = () => {
                 <form className="bg-white p-8 rounded-lg space-y-3" onSubmit={handleSubmit}>
                   <p className="font-semibold text-xl my-4">Personal Information</p>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="full_name" className="font-medium">Full Name</label>
+                    <label htmlFor="full_name" className="font-medium"></label>
                     <input
                       type="text"
                       id="full_name"
@@ -470,7 +470,7 @@ const CheckOut = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="email" className="font-medium">Email</label>
+                    <label htmlFor="email" className="font-medium"></label>
                     <input
                       type="email"
                       id="email"
@@ -483,7 +483,7 @@ const CheckOut = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="phone_number" className="font-medium">Phone Number</label>
+                    <label htmlFor="phone_number" className="font-medium"></label>
                     <input
                       type="tel"
                       id="phone_number"
@@ -495,10 +495,10 @@ const CheckOut = () => {
                       required
                     />
                   </div>
-                  <p className="font-semibold text-xl my-4">Payment Information</p>
-                  <p className="font-medium">Credit/Debit Card</p>
+                  <p className="font-semibold text-xl my-4">Payment Information (Credit/Debit Card) </p>
+                  <p className="font-medium"></p>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="card_holder_name" className="font-medium">Card Holder Name</label>
+                    <label htmlFor="card_holder_name" className="font-medium"></label>
                     <input
                       type="text"
                       id="card_holder_name"
@@ -511,7 +511,7 @@ const CheckOut = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="card_number" className="font-medium">Card Number</label>
+                    <label htmlFor="card_number" className="font-medium"></label>
                     <div className="relative">
                       <input
                         type="text"
@@ -532,7 +532,7 @@ const CheckOut = () => {
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="expiration_date" className="font-medium">Expiration Date</label>
+                      <label htmlFor="expiration_date" className="font-medium"></label>
                       <input
                         type="text"
                         id="expiration_date"
@@ -545,7 +545,7 @@ const CheckOut = () => {
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <label htmlFor="cvv" className="font-medium">CVV</label>
+                      <label htmlFor="cvv" className="font-medium"></label>
                       <input
                         type="text"
                         id="cvv"

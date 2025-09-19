@@ -214,7 +214,6 @@ const handleSubmit = (e) => {
 
             <div className="flex flex-col gap-1">
               <label htmlFor="full_name" className="font-medium">
-                Full Name *
               </label>
               <input
                 type="text"
@@ -230,7 +229,6 @@ const handleSubmit = (e) => {
             
             <div className="flex flex-col gap-1">
               <label htmlFor="email" className="font-medium">
-                Email *
               </label>
               <input
                 type="email"
@@ -246,7 +244,6 @@ const handleSubmit = (e) => {
             
             <div className="flex flex-col gap-1">
               <label htmlFor="phone_number" className="font-medium">
-                Phone Number *
               </label>
               <input
                 type="tel"
@@ -262,7 +259,6 @@ const handleSubmit = (e) => {
             
             <div className="flex flex-col gap-1">
               <label htmlFor="account_title" className="font-medium">
-                Account Title (Optional)
               </label>
               <input
                 type="text"
@@ -277,7 +273,6 @@ const handleSubmit = (e) => {
             
             <div className="flex flex-col gap-1">
               <label htmlFor="payment_image" className="font-medium">
-                Upload Payment Screenshot *
               </label>
               <input
                 type="file"

@@ -157,42 +157,48 @@ const BuyVouchers = () => {
       :
     
     <div className="w-[84%] md:w-[84%] 2xl:w-[80%] mx-auto">
-      <div className="mt-5">
-        <div className="text-start inter">
-          <p className="text-xl font-semibold lg:text-3xl lg:font-bold ">IT Exam Vouchers</p>
-          {/* <p className="text-sm lg:text-lg mt-3 text-[#55595F]">
-            We offer authentic vouchers for Exams
-          </p> */}
-          <p className="text-sm lg:text-lg mt-5 text-[#55595F]">
-          Unlock amazing savings on our  IT  Vouchers! Don’t miss the chance to shop smart and save more.
-          </p>
-        </div>
-      </div>
+      <div className="w-[84%] md:w-[84%] 2xl:w-[80%] mx-auto">
+  <div className="mt-12">
+    <div className="text-center inter">
+      <p className="text-xl font-semibold lg:text-4xl lg:font-bold">
+        IT Exam Vouchers
+      </p>
+      {/* <p className="text-sm lg:text-lg mt-3 text-[#55595F]">
+        We offer authentic vouchers for Exams
+      </p> */}
+      <p className="text-sm lg:text-lg mt-5 text-[#55595F]">
+        Unlock amazing savings on our IT Vouchers! Don’t miss the chance to
+        shop smart and save more.
+      </p>
+    </div>
+  </div>
+</div>
+
       {/* {Product1?.data?.map((categoryData, categoryIndex) => (
     <div key={categoryData.category.id} className="mb-12"> */}
      
 
       {/* Vouchers Grid for this category */}
       <div className="w-[100%] mx-auto mt-8">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 py-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 py-4">
           {Vouchers.map((voucher) => (
             <div
               key={voucher.id}
-              className="bg-white rounded-lg border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] overflow-hidden flex flex-col"
+              className="group bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-out overflow-hidden flex flex-col"
             >
               {/* Image Container */}
-              <div className="p-5 pb-0">
+              <div className="p-4 md:p-5 pb-0">
                 <img
                   src={voucher.voucher_image_url}
                   alt={voucher.name}
-                  className="w-[100%] lg:w-full 2xl:h-60 object-fill md:object-cover rounded"
+                  className="w-full h-32 sm:h-36 lg:h-40 2xl:h-52 object-contain rounded"
                 />
               </div>
               
               {/* Content Container - Grows to fill space */}
-              <div className="p-5 pt-3 flex flex-col flex-grow">
+              <div className="p-4 md:p-5 pt-3 flex flex-col flex-grow">
                 {/* Title */}
-                <h3 className="text-md inter font-normal 2xl:text-lg mb-2 ">
+                <h3 className="text-sm sm:text-base lg:text-lg inter font-semibold mb-2 ">
                   {voucher.name}
                 </h3>
                 
@@ -224,14 +230,15 @@ const BuyVouchers = () => {
                 
                 {/* Button - Always at bottom */}
                 <NavLink
-                    to={{
-                      pathname: "/all-vouchers",
-                    }}
-                    state={{ object: voucher,path: "get-payment-detail/" }}
-                  className="w-full block text-center text-sm md:text-lg bg-[#ECECEC] hover:bg-gray-300 text-black be-vietnam font-semibold py-2 px-4 rounded transition-colors mt-auto"
-                >
-                  Buy Now
-                </NavLink>
+  to={{
+    pathname: "/all-vouchers",
+  }}
+  state={{ object: voucher, path: "get-payment-detail/" }}
+  className="w-full block text-center text-xs sm:text-sm md:text-base lg:text-lg bg-[#ECECEC] hover:bg-[#2f3aa0] hover:text-white text-black be-vietnam font-medium py-2 px-4 rounded-xl transition-colors duration-300 mt-auto shadow-sm group-hover:shadow-md"
+>
+  View Vouchers
+</NavLink>
+
               </div>
             </div>
           ))}

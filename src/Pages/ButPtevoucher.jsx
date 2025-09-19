@@ -24,6 +24,7 @@ import BuyVouchers from "./BuyVouchers";
 const ButPtevoucher = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showDealsMobile, setShowDealsMobile] = useState(false);
 
   const { data: Product, isLoading: productsLoading } = Products();
   console.log("Products", Product);
@@ -117,29 +118,43 @@ const ButPtevoucher = () => {
           <>
             <Hero />
             <div className="flex justify-center">
-            <div className="w-[90%] 2xl:w-[80%] poppins mx-auto py-14 mt-10 sm:mt-20 xl:mt-20 shadow-[0px_2px_15px_0px_rgba(25,33,61,0.1)] rounded-3xl">
+            <div className="w-[90%] 2xl:w-[80%] poppins mx-auto py-10 mt-10 sm:mt-20 xl:mt-20 shadow-[0px_2px_15px_0px_rgba(25,33,61,0.1)] rounded-3xl">
+
               <p className="text-center mb-2 inter text-2xl lg:text-4xl font-semibold">
                  Our Deals
               </p>
-              <p className="text-sm text-[#59595A] be-vietnam text-center">
-              Unlock amazing savings on our  voucher deals! Don’t miss the chance to shop smart and save more.
-              </p>
+
+              <p className="text-s text-[#59595A] be-vietnam text-center px-4 sm:px-0">
+  Unlock amazing savings on our voucher deals! Don’t miss the chance to shop smart and save more.
+</p>
+
 
               {/* <div className="w-[80%] poppins   mx-auto py-14 mt-10">    */}
               <div className="mx-auto my-10 ">
                 {/* Deals Section */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 sm:px-14 2xl:px-44">
-                  {Deals?.map((deal, index) => (
+                {/* Mobile toggle */}
+                <div className="px-6 sm:px-14 2xl:px-44 sm:hidden mb-4">
+                  <button
+                    onClick={() => setShowDealsMobile((v) => !v)}
+                    className="w-full text-center text-sm font-medium px-6 py-3 rounded-xl border border-[#D9DBE9] bg-white shadow hover:bg-[#2f3aa0] hover:text-white transition-all"
+                  >
+                    {showDealsMobile ? "Hide deals" : "Show deals"}
+                  </button>
+                </div>
+
+                <div className={`${showDealsMobile ? "block" : "hidden"} sm:block`}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6 px-6 sm:px-14 2xl:px-44 mt-2 sm:mt-4">
+                  {Deals?.slice(0, 4).map((deal, index) => (
                     <div
                       key={deal.id}
-                      className={`flex flex-col justify-between rounded-3xl p-6  bg-${
-                        index % 2 === 0 ? " white shadow" : "[#EFF2FF]"
-                      } min-h-[700px] sm:min-h-[700px] lg:min-h-[700px] xl:min-h-[700px] 2xl:min-h-[700px] max-h-[630px] sm:max-h-[680px] lg:max-h-[730px] 2xl:max-h-[930px] overflow-y-auto transition-all`}
+                      className={`group flex flex-col justify-between rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-[#ECECEC] bg-${
+                        index % 2 === 0 ? "white shadow" : "[#EFF2FF]"
+                      } min-h-[440px] sm:min-h-[520px] overflow-hidden transition duration-300 ease-out hover:shadow-xl hover:-translate-y-1`}
                     >
                       {/* Header Section */}
                       <div className="mb-3">
                         {/* <div className="min-h-[7rem] flex items-center"> */}
-                          <p className="text-2xl text-[#170F49] font-normal md:text-2xl  leading-tight">
+                          <p className="text-lg sm:text-xl md:text-2xl text-[#170F49] font-semibold leading-tight">
                             {deal.name}
                           </p>
                         {/* </div> */}
@@ -151,10 +166,10 @@ const ButPtevoucher = () => {
                       {/* Price Section */}
                       <div className="mb-4 mt-2">
                         <div className="flex flex-col items-start gap-x-2 gap-y-2">
-                          <p className="text-3xl text-[#170F49] font-semibold">
+                          <p className="text-2xl sm:text-2xl text-[#170F49] font-semibold mb-2 ">
                             Rs. {Math.floor(deal.price)}/-
                           </p>
-                          <p className="text-xs text-[#3651BF] bg-[#F1F0FB] font-medium rounded-2xl px-2 py-1 ">
+                          <p className="text-xs sm:text-sm text-[#3651BF] bg-[#F1F0FB] font-medium rounded-lg px-2 py-1 mb-6 ">
                             Save Rs. {Math.floor(deal.save_rs)}
                           </p>
                         </div>
@@ -180,22 +195,22 @@ const ButPtevoucher = () => {
                       <hr className="mb-6 border-[1.3px] border-[#F1F2F9] -mx-6" />
 
                       {/* Features Section */}
-                      <p className="font-semibold text-[#170F49] ">
+                      <p className="font-semibold text-[#170F49] text-base sm:text-lg mb-2 sm:mb-4 ">
                         Includes:
                         </p>
-                        <p className="text-[#6F6C8F] font-normal text-sm">
+                        <p className="text-[#6F6C8F] font-normal text-xs sm:text-sm">
                         This deal includes following
                         </p>
-                      <div className="flex-grow max-h-[200px] overflow-y-auto mt-2">
+                      <div className="flex-grow max-h-[160px] sm:max-h-[180px] overflow-y-auto mt-2">
                         
-                        <ul className="text-sm text-gray-700 space-y-2 mb-6">
+                        <ul className="text-sm sm:text-base text-gray-700 space-y-2 mb-4 sm:mb-6">
                           {splitFeatures(deal.key_features).map(
                             (feature, index) => (
                               <li
                                 key={index}
                                 className="flex items-start gap-1"
                               >
-                                <FaCheckCircle className="text-[#3651BF] mt-1 flex-shrink-0" />
+                                <FaCheckCircle className="text-[#3651BF] mt-0.5 sm:mt-1 flex-shrink-0" />
                                 <span>{feature.trim()}</span>
                               </li>
                             )
@@ -204,25 +219,30 @@ const ButPtevoucher = () => {
                       </div>
 
                       {/* Logos Section */}
-                      <div className="flex gap-2 flex-wrap mt-auto">
-                        {[
-                          deal.image_1,
-                          deal.image_2,
-                          deal.image_3,
-                          deal.image_4,
-                        ]
-                          .filter(Boolean)
-                          .map((img, index) => (
-                            <img
-                              key={index}
-                              src={img}
-                              alt={`deal-image-${index}`}
-                              className=" w-[60px] h-[60px] lg-h-[70px] lg:w-[70px] 2xl:w-[100px] 2xl:h-[100px] object-fill rounded"
-                            />
-                          ))}
-                      </div>
-                    </div>
+<div className="flex gap-2 flex-wrap mt-auto">
+  {[
+    deal.image_1,
+    deal.image_2,
+    deal.image_3,
+    deal.image_4,
+  ]
+    .filter(Boolean)
+    .map((img, index) => (
+      <div
+        key={index}
+        className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 2xl:w-20 2xl:h-20 flex items-center justify-center rounded bg-white overflow-hidden"
+      >
+        <img
+          src={img}
+          alt={`deal-image-${index}`}
+          className="w-full h-full object-contain"
+        />
+      </div>
+    ))}
+                  </div>
+                </div>
                   ))}
+                </div>
                 </div>
 
                 {/* Filter Cards Section */}
@@ -246,60 +266,62 @@ const ButPtevoucher = () => {
 
   {/* Categories displayed as product cards */}
 <div className="w-[85%] 2xl:w-[80%] mx-auto">
+  <h1 className="text-lg sm:text-xl lg:text-4xl text-[#0F172A] inter font-semibold lg:font-bold text-center mb-2 mt-20">
+    PTE Vouchers
+  </h1>
+  <p className="text-[#59595A] text-sm sm:text-base be-vietnam mb-6 text-center">
+    Get access to official PTE test vouchers and practice materials from top providers.
+  </p>
 
-        <h1 className="text-xl text-[#0F172A] inter font-semibold lg:text-3xl lg:font-bold text-start mb-2">
-        PTE Vouchers
-        </h1>
-        <p className="text-[#59595A] text-sm be-vietnam mb-6">Get access to official PTE test vouchers and practice materials from top providers.
-</p>
-    
-  <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-    {Product?.data?.map((categoryData, categoryIndex) => (
-      <div
-        key={categoryData.category.id}
-        className="bg-white rounded-lg border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] overflow-hidden flex flex-col"
-      >
-        {/* Category Image - using first voucher's image as category representative */}
-        <div className="p-5 pb-0">
-          <img
-            src={categoryData?.category.image}
-            alt={categoryData.category.name}
-            className="w-[100%] lg:w-full lg:h-36 2xl:h-60 object-contain md:object-cover rounded"
-          />
+  <div className="w-[100%] mx-auto mt-8">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6 py-4">
+      {Product?.data?.map((categoryData, categoryIndex) => (
+        <div
+          key={categoryData.category.id}
+          className="group bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_0_8px_rgba(59,130,246,0.12)] hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-out overflow-hidden flex flex-col"
+        >
+          {/* Category Image */}
+          <div className="p-3 sm:p-5 pb-0">
+            <img
+              src={categoryData?.category.image}
+              alt={categoryData.category.name}
+              className="w-full h-28 sm:h-32 md:h-36 lg:h-40 2xl:h-60 object-contain md:object-cover rounded"
+            />
+          </div>
+
+          {/* Category Content */}
+          <div className="p-3 sm:p-5 pt-3 flex flex-col flex-grow">
+            <h3 className="text-sm sm:text-md inter font-normal 2xl:text-lg mb-1 sm:mb-2">
+              {categoryData.category.name}
+            </h3>
+
+            <p className="text-gray-400 text-xs sm:text-sm font-normal mb-1 sm:mb-2">
+              Starting From
+            </p>
+
+            <p className="text-[#0F172A] text-sm sm:text-md md:text-lg inter font-bold mb-2">
+              Rs {""}
+              {categoryData.category.price}
+            </p>
+
+            <NavLink
+              to="/BuyScoredPracticeMockTests"
+              state={{
+                object: categoryData.vouchers,
+                path: "get-payment-detail/",
+              }}
+              className="w-full block text-center text-xs sm:text-sm md:text-base lg:text-lg bg-[#ECECEC] hover:bg-blue-600 hover:text-white text-black be-vietnam font-medium py-2 px-4 rounded-xl transition-colors duration-300 mt-auto shadow-sm group-hover:shadow-md"
+            >
+              Buy Now
+            </NavLink>
+          </div>
         </div>
-        
-        {/* Category Content */}
-        <div className="p-5 pt-3 flex flex-col flex-grow">
-          {/* Category Title */}
-          <h3 className="text-md inter font-normal 2xl:text-lg mb-2">
-            {categoryData.category.name}
-          </h3>
-          
-          {/* Original Price (strikethrough) */}
-          <p className="text-gray-300 text-md font-normal mb-2 ">
-            Starting From
-          </p>
-          
-          {/* Current Price */}
-          <p className="text-[#0F172A] text-md md:text-lg inter font-bold mb-2">
-            Rs {""}{categoryData.category.price}
-          </p>
-          
-          {/* Buy Now Button */}
-          <NavLink
-            to="/BuyScoredPracticeMockTests"
-            state={{ object: categoryData.vouchers, path: "get-payment-detail/" }}
-            // state={{ category: categoryData.category, vouchers: categoryData.vouchers }}
-            className="w-full block text-center text-sm md:text-lg bg-[#ECECEC] hover:bg-gray-300 text-black be-vietnam font-semibold py-2 px-4 rounded transition-colors mt-auto"
-          >
-            Buy Now
-          </NavLink>
-        </div>
-      </div>
-    ))}
-    
+      ))}
+    </div>
   </div>
 </div>
+
+
 </div>
 
             {/*------------------------ Get Alfa PTE Portal Access -----------------------*/}

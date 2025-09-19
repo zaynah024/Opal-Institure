@@ -667,14 +667,13 @@ const CheckOutBankTransfer = ({ set, name,setorderID1,pathh }) => {
             <p className="font-semibold text-xl my-4">Personal Information</p>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="full_name" className="font-medium">
-                Full Name *
+              <label htmlFor="full_name" className="font-medium text-gray-700">
               </label>
               <input
                 type="text"
                 id="full_name"
                 placeholder="Enter Full Name"
-                className="w-full p-2 rounded-md border border-gray-400"
+                className="w-full p-2 rounded-md border border-gray-300"
                 name="full_name"
                 value={formData.full_name}
                 onChange={handleChange}
@@ -683,14 +682,13 @@ const CheckOutBankTransfer = ({ set, name,setorderID1,pathh }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="email" className="font-medium">
-                Email *
+              <label htmlFor="email" className="font-medium text-gray-700">
               </label>
               <input
                 type="email"
                 id="email"
                 placeholder="Enter Email"
-                className="w-full p-2 rounded-md border border-gray-400"
+                className="w-full p-2 rounded-md border border-gray-300"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -699,14 +697,13 @@ const CheckOutBankTransfer = ({ set, name,setorderID1,pathh }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="phone_number" className="font-medium">
-                Phone Number *
+              <label htmlFor="phone_number" className="font-medium text-gray-700">
               </label>
               <input
                 type="tel"
                 id="phone_number"
                 placeholder="Enter Phone Number"
-                className="w-full p-2 rounded-md border border-gray-400"
+                className="w-full p-2 rounded-md border border-gray-300"
                 name="phone_number"
                 value={formData.phone_number}
                 onChange={handleChange}
@@ -715,14 +712,13 @@ const CheckOutBankTransfer = ({ set, name,setorderID1,pathh }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="account_title" className="font-medium">
-                Account Title (Optional)
+              <label htmlFor="account_title" className="font-medium text-gray-700">
               </label>
               <input
                 type="text"
                 id="account_title"
-                placeholder="Enter Account Title"
-                className="w-full p-2 rounded-md border border-gray-400"
+                placeholder="Enter Account Title (Optional)"
+                className="w-full p-2 rounded-md border border-gray-300"
                 name="account_title"
                 value={formData.account_title}
                 onChange={handleChange}
@@ -730,14 +726,14 @@ const CheckOutBankTransfer = ({ set, name,setorderID1,pathh }) => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="payment_image" className="font-medium">
+              <label htmlFor="payment_image" className="font-medium text-gray-700">
                 Upload Payment Screenshot *
               </label>
               <input
                 type="file"
                 id="payment_image"
                 accept="image/*"
-                className="w-full p-2 rounded-md border border-gray-400"
+                className="w-full p-2 rounded-md border border-gray-300"
                 onChange={handleFileChange}
                 required
               />

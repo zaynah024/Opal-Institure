@@ -262,6 +262,9 @@ const MediaGallery = () => {
     <div>
       <div className="text-2xl md:text-4xl poppins my-10 text-center font-semibold">
         MEDIA GALLERY
+        <p className="text-sm md:text-base font-normal mt-2 text-gray-600">
+          A glimpse into life at Opal Institute — see how we make learning engaging.
+        </p>
       </div>
       <div className="my-10 relative">
   <div className="swiper carousel-slider" ref={swiperRef}>
@@ -284,13 +287,13 @@ const MediaGallery = () => {
       type="button"
       className="custom-swiper-prev absolute top-1/2 -translate-y-1/2 left-4 !w-12 !h-12  !rounded-full !shadow-lg !text-primary hover:!bg-primary hover:!text-white transition-all duration-300 !flex !items-center !justify-center !z-50"
     >
-      <IoIosArrowDropleftCircle className="!w-6 !h-6" />
+      <IoIosArrowDropleftCircle className="!w-12 !h-12" />
     </button>
     <button
       type="button"
       className="custom-swiper-next absolute top-1/2 -translate-y-1/2 right-4 !w-12 !h-12 !bg-white !rounded-full !shadow-lg !text-primary hover:!bg-primary hover:!text-white transition-all duration-300 !flex !items-center !justify-center !z-50"
     >
-      <IoIosArrowDroprightCircle className="!w-6 !h-6" />
+      <IoIosArrowDroprightCircle className="!w-12 !h-12" />
     </button>
   </div>
 </div>
